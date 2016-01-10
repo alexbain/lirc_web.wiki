@@ -63,7 +63,7 @@ Macros are the most powerful tool which distinguishes a universal remote on a ra
 }
 
 ```
-The setup above should only display two macro buttons in the GUI: "Watch DVD" and "Shut Down"
+The setup above should only display three macro buttons in the GUI: "Watch DVD", "Play PS3" and "Shut Down"
 
 
 - introduce a mechanism to the macro engine to either process macros serial or in parallel. Since this makes stuff really complex, I suggest it beeing implemented at last. For example, the calls to lirc have to be serialized again: introduce a queue, a delay...
