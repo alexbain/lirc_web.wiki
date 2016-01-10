@@ -8,7 +8,7 @@ Macros are the most powerful tool which distinguishes a universal remote on a ra
   { "name": "Turn on TV",
     "hidden" : true,
     "set": "TV",
-    "execute": [
+    "sequence": [
         ["gpio", "SonyTV", 1],
         ["delay", 100],
         ["lirc", "SonyTV-RC", "KEY_SOURCEHDMI1"]
@@ -17,14 +17,14 @@ Macros are the most powerful tool which distinguishes a universal remote on a ra
   { "name": "Turn on Receiver",
     "hidden" : true,
     "set": "Receiver",
-    "execute": [
+    "sequence": [
         ["gpio", "Receiver", 1],
         ["delay", 300]
      ]
   },
   { "name": "Watch DVD",
     "require": ["TV", "Receiver"],
-    "execute": [
+    "sequence": [
         ["gpio", "DVD", 1],
         ["delay", 300],
         ["lirc", "MyReceiverRC", "KEY_INPUTDVD"]
@@ -32,7 +32,7 @@ Macros are the most powerful tool which distinguishes a universal remote on a ra
   },
   { "name": "Watch DVD",
     "require": ["TV", "Receiver"],
-    "execute": [
+    "sequence": [
         ["gpio", "DVD", 1],
         ["delay", 300],
         ["lirc", "MyReceiverRC", "KEY_INPUTDVD"]
@@ -40,7 +40,7 @@ Macros are the most powerful tool which distinguishes a universal remote on a ra
   },
   { "name": "Play PS3",
     "require": ["TV", "Receiver"],
-    "execute": [
+    "sequence": [
         ["gpio", "SonyPS3", 1 ],
         ["delay", 300],
         ["lirc", "MyReceiverRC", "KEY_INPUTAUX"]
@@ -49,12 +49,12 @@ Macros are the most powerful tool which distinguishes a universal remote on a ra
   { "name": "Power Off Receiver",
     "hidden": true,
     "delete": "Receiver",
-    "execute": [
+    "sequence": [
         ["gpio", "Receiver", 0 ]
      ]
   },
   { "name": "Shut Down",
-    "execute": [
+    "sequence": [
         ["gpio", "DVD", 0],
         ["call", "Power Off Receiver"],
         ["call", "Power Off TV"],
